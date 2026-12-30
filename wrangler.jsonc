@@ -1,0 +1,18 @@
+{
+  "name": "wanli-health-hero",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-30",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "wanli-health-hero-db",
+      "database_id": "1c22dc57-1213-4adc-83bc-d7929c1b4af4"
+    }
+  ]
+}
