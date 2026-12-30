@@ -598,6 +598,7 @@ export function renderHtml(startAdmin = false) {
       </div>
     </div>
     <div class="top-actions">
+      <a class="icon-btn" style="background:linear-gradient(135deg,#f43f5e,#f59e0b);color:#fff;border-color:transparent;text-decoration:none;" href="/live">⚡ 10人即時PK</a>
       <button class="icon-btn" id="btnSound" title="開關音效">🔊 音效開</button>
       <button class="icon-btn" id="btnQrModal">📱 QR Code</button>
       <button class="icon-btn" id="btnLeaderboard">🏆 排行榜</button>
@@ -612,6 +613,18 @@ export function renderHtml(startAdmin = false) {
         <div class="hero-pill">衛生福利部國健署 × 疾管署 校園防疫教材</div>
         <h1>一起成為防疫小尖兵！</h1>
         <p>選好年段、班級、角色，挑戰三道超好玩關卡，幫全班衝上榮譽榜！</p>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#0f172a,#312e81);color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border:3px solid #fbbf24;box-shadow:0 8px 24px rgba(15,23,42,0.22);">
+        <div>
+          <div style="font-size:12px;font-weight:900;color:#fbbf24;">🔥 全新刺激對戰模式</div>
+          <div style="font-size:20px;font-weight:900;margin:2px 0;">⚡ 10 人即時連線 PK 搶答戰</div>
+          <div style="font-size:13px;color:#cbd5e1;font-weight:700;">老師選題控場按「下一題」，學生同步搶答看即時排行榜！</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/live" class="btn btn-sun" style="padding:11px 18px;font-size:16px;text-decoration:none;">🎮 學生加入 PK</a>
+          <a href="/live-host" class="btn btn-outline" style="padding:11px 16px;font-size:15px;text-decoration:none;">👩‍🏫 老師開房控場</a>
+        </div>
       </div>
 
       <div class="stage-preview">
