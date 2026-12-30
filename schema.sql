@@ -46,3 +46,49 @@ CREATE TABLE IF NOT EXISTS custom_questions (
   category TEXT NOT NULL DEFAULT '健康常識',
   created_at TEXT NOT NULL DEFAULT (datetime('now', '+8 hours'))
 );
+
+-- ── 10 人即時連線 PK 對戰資料表 ─────────────────────────────
+
+CREATE TABLE IF NOT EXISTS live_rooms (
+  room_code TEXT PRIMARY KEY,
+  title TEXT NOT NULL DEFAULT '萬里國小 10人即時PK戰',
+  max_players INTEGER NOT NULL DEFAULT 10,
+  status TEXT NOT NULL DEFAULT 'lobby' CHECK (status IN ('lobby', 'question', 'leaderboard', 'finished')),
+  questions_json TEXT NOT NULL DEFAULT '[]',
+  current_q_index INTEGER NOT NULL DEFAULT -1,
+  time_limit_sec INTEGER NOT NULL DEFAULT 15,
+  question_started_at INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now', '+8 hours'))
+);
+
+CREATE TABLE IF NOT EXISTS live_players (
+  id TEXT PRIMARY KEY,
+  room_code TEXT NOT NULL,
+  student_name TEXT NOT NULL,
+  class_name TEXT NOT NULL,
+  avatar TEXT NOT NULL DEFAULT 'soap',
+  score INTEGER NOT NULL DEFAULT 0,
+  combo INTEGER NOT NULL DEFAULT 0,
+  correct_count INTEGER NOT NULL DEFAULT 0,
+  joined_at INTEGER NOT NULL DEFAULT 0,
+  FOREIGN KEY (room_code) REFERENCES live_rooms (room_code) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_live_players_room ON live_players (room_code, score DESC, joined_at ASC);
+
+CREATE TABLE IF NOT EXISTS live_answers (
+  id TEXT PRIMARY KEY,
+  room_code TEXT NOT NULL,
+  player_id TEXT NOT NULL,
+  q_index INTEGER NOT NULL,
+  choice_index INTEGER NOT NULL,
+  is_correct INTEGER NOT NULL CHECK (is_correct IN (0, 1)),
+  points_earned INTEGER NOT NULL DEFAULT 0,
+  response_ms INTEGER NOT NULL DEFAULT 0,
+  answered_at INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (room_code, player_id, q_index),
+  FOREIGN KEY (room_code) REFERENCES live_rooms (room_code) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_live_answers_room_q ON live_answers (room_code, q_index);
